@@ -1,5 +1,4 @@
 #pragma once
-#include "stdafx.h"
 #include "User.h"
 
 class CBot; // Forward declaration

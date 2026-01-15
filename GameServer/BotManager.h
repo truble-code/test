@@ -1,7 +1,7 @@
 #pragma once
-#include "stdafx.h"
 #include <vector>
 #include <queue>
+#include <string>
 
 // Bot Türleri
 enum BotType {
