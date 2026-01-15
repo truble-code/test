@@ -1,67 +1,7 @@
 #include "stdafx.h"
 #include "BotHandler.h"
 
-// Eksik olan yardımcı fonksiyonları buraya ekliyoruz
-void CBot::GetAssasinDamageMagic(int16 tid, float X, float Y, float Z, int16 will_x, int16 will_y, int16 will_z, float sSpeed, int8 echo)
-{
-	if (isDead()) return;
-	// Örnek Skill ID (Spike vb.) - Gerçek değerler veritabanından veya MagicTable'dan gelmeli
-	MagicPacket(MAGIC_EFFECTING, 490045, GetID(), tid, (uint16)X, (uint16)Y, (uint16)Z);
-}
-
-void CBot::GetAssasinArrowDamageMagic(int16 tid, float X, float Y, float Z, int16 will_x, int16 will_y, int16 will_z, float sSpeed, int8 echo)
-{
-	if (isDead()) return;
-	MagicPacket(MAGIC_EFFECTING, 490045, GetID(), tid, (uint16)X, (uint16)Y, (uint16)Z);
-}
-
-void CBot::GetAssasinDaggerDamageMagic(int16 tid, float X, float Y, float Z, int16 will_x, int16 will_y, int16 will_z, float sSpeed, int8 echo)
-{
-	if (isDead()) return;
-	MagicPacket(MAGIC_EFFECTING, 490045, GetID(), tid, (uint16)X, (uint16)Y, (uint16)Z);
-}
-
-void CBot::GetWarriorDamageMagic(int16 tid, float X, float Y, float Z, int16 will_x, int16 will_y, int16 will_z, float sSpeed, int8 echo)
-{
-	if (isDead()) return;
-	MagicPacket(MAGIC_EFFECTING, 490045, GetID(), tid, (uint16)X, (uint16)Y, (uint16)Z);
-}
-
-void CBot::GetFlameMageDamageMagic(int16 tid, float X, float Y, float Z, int16 will_x, int16 will_y, int16 will_z, float sSpeed, int8 echo)
-{
-	if (isDead()) return;
-	MagicPacket(MAGIC_EFFECTING, 490045, GetID(), tid, (uint16)X, (uint16)Y, (uint16)Z);
-}
-
-void CBot::GetGlacierMageDamageMagic(int16 tid, float X, float Y, float Z, int16 will_x, int16 will_y, int16 will_z, float sSpeed, int8 echo)
-{
-	if (isDead()) return;
-	MagicPacket(MAGIC_EFFECTING, 490045, GetID(), tid, (uint16)X, (uint16)Y, (uint16)Z);
-}
-
-void CBot::GetLightningMageDamageMagic(int16 tid, float X, float Y, float Z, int16 will_x, int16 will_y, int16 will_z, float sSpeed, int8 echo)
-{
-	if (isDead()) return;
-	MagicPacket(MAGIC_EFFECTING, 490045, GetID(), tid, (uint16)X, (uint16)Y, (uint16)Z);
-}
-
-void CBot::GetPriestDamageMagic(int16 tid, float X, float Y, float Z, int16 will_x, int16 will_y, int16 will_z, float sSpeed, int8 echo)
-{
-	if (isDead()) return;
-	MagicPacket(MAGIC_EFFECTING, 490045, GetID(), tid, (uint16)X, (uint16)Y, (uint16)Z);
-}
-
-void CBot::MoveRegionProcess(float X, float Y, float Z, uint16 will_x, uint16 will_y, uint16 will_z, float sSpeed, uint8 echo)
-{
-	Packet result(WIZ_MOVE);
-	result << uint32(GetID()) << will_x << will_z << will_y << uint16(sSpeed) << uint8(echo);
-	SendToRegion(&result);
-
-	m_curx = X;
-	m_curz = Z;
-	m_cury = Y;
-	RegisterRegion();
-}
+// Eksik fonksiyonlar diğer dosyalarda tanımlı olduğu için buradan kaldırıldı.
 
 // Orijinal BotHandler.cpp dosyasının devamı
 CBot::CBot() :Unit(UnitType::UnitBot)
@@ -328,7 +268,8 @@ void CBot::BotsSurroundingUserRegionUpdate()
 	result << GetName();
 	g_pMain->Send_Zone(&result, GetZoneID());
 }
-#if 0
+
+// GetUserInfo implementasyonu tekrar aktif edildi.
 void CBot::GetUserInfo(Packet& pkt)
 {
 	pkt.SByte();
@@ -566,7 +507,7 @@ void CBot::GetUserInfo(Packet& pkt)
 	}
 	pkt << uint16(GetZoneID()) << int32(-1) << uint8(0) << uint32(0) << m_bIsHidingHelmet << m_bIsHidingCospre << uint8(0) << GetRebirthLevel() << uint16(0) << uint32(0) << uint8(0) << uint32(0) << uint8(0);
 }
-#endif
+
 
 bool CBot::JobGroupCheck(short jobgroupid)
 {
@@ -815,113 +756,6 @@ void CBot::FindNewMonsterAttack(int x, int z, C3DMap* pMap)
 	if (pMap == nullptr)
 		return;
 
-	//int iValue = 0;
-	//float UnitX, UnitY, UnitZ;
-
-	//CRegion* pRegion = pMap->GetRegion(x, z);
-	//if (pRegion == nullptr)
-	//	return;
-
-	//int16 sTargetID = -1;
-	//std::vector<uint16> willDel;
-	//__Vector3 vBot, vpUnit, vDistance, vRealDistance;
-
-	//foreach(itr, casted_member)
-	//{
-	//	Unit* pTarget = *itr; // it's checked above, not much need to check it again
-	//	float fSearchRange = 25.0f;
-
-	//	if (pTarget == nullptr)
-	//		continue;
-
-	//	if (pTarget->isDead()
-	//		|| pTarget->isPlayer() && TO_USER(pTarget)->GetNation() == GetNation()
-	//		|| pTarget->isPlayer() && !TO_USER(pTarget)->isInPKZone()
-	//		|| pTarget->GetZoneID() != GetZoneID()
-	//		|| pTarget->isNPC() && !TO_NPC(pTarget)->isMonster()
-	//		|| pTarget->isPlayer() && TO_USER(pTarget)->isGM()
-	//		|| pTarget->isBot() && TO_BOT(pTarget)->GetNation() == GetNation()
-	//		|| pTarget->isBot() && !TO_BOT(pTarget)->isInPKZone())
-	//		continue;
-
-	//	float fDis = GetDistanceSqrt(pTarget);
-	//	if (fDis > fSearchRange)
-	//		continue;
-
-	//	if (sTargetID > -1)
-	//		continue;
-
-	//	vBot.Set(GetX(), pTarget->GetY(), GetZ());
-	//	vpUnit.Set(pTarget->GetX() + ((myrand(0, 2000) - 1000.0f) / 500.0f), pTarget->GetY(), pTarget->GetZ() + ((myrand(0, 2000) - 1000.0f) / 500.0f));
-	//	sTargetID = pTarget->GetID();
-	//	UnitX = pTarget->GetX();
-	//	UnitZ = pTarget->GetZ();
-	//	UnitY = pTarget->GetY();
-	//}
-
-	//if (sTargetID == int16(-1)
-	//	|| UnitX == 0
-	//	//|| UnitY == 0
-	//	|| UnitZ == 0)
-	//{
-	//	//m_sRegionAttackTime = ULONGLONG(UNIXTIME2 + (5 * SECOND));
-	//	return;
-	//}
-
-	//if (m_sTargetID != sTargetID)
-	//{
-	//	m_TargetChanged = true;
-	//	m_sTargetID = sTargetID;
-	//	m_oldx = vpUnit.x + ((myrand(0, 2000) - 1000.0f) / 500.0f);
-	//	m_oldz = vpUnit.z + ((myrand(0, 2000) - 1000.0f) / 500.0f);
-	//	m_oldy = vpUnit.y;
-	//}
-
-	//vDistance = vpUnit - vBot;
-	//vRealDistance = vDistance;
-	//vDistance.Normalize();
-
-	//float sSpeed = m_sSpeed;
-	//uint8 sRunTime = 1;
-	//bool sRunFinish = false;
-	//vDistance *= sSpeed / 10.0f;
-
-	//if (echo == uint8(0)
-	//	&& vDistance.Magnitude() < vRealDistance.Magnitude()
-	//	&& (vDistance * 2.0f).Magnitude() < vRealDistance.Magnitude())
-	//{
-	//	vDistance *= 2.0f;
-	//	sRunTime = 2;
-	//}
-	//else if (vDistance.Magnitude() > vRealDistance.Magnitude()
-	//	|| vDistance.Magnitude() == vRealDistance.Magnitude())
-	//{
-	//	sRunFinish = true;
-	//	vDistance = vRealDistance;
-	//}
-
-	//if (m_TargetChanged)
-	//{
-	//	m_TargetChanged = false;
-	//	echo = uint8(1);
-	//	//m_sRegionAttackTime = ULONGLONG(UNIXTIME2 + (sRunTime * SECOND));
-	//}
-	//else if (sRunFinish)
-	//{
-	//	echo = uint8(0);
-	//	//m_sRegionAttackTime = ULONGLONG(UNIXTIME2 + (myrand(1, m_maxStop) * SECOND));
-	//}
-	//else
-	//{
-	//	echo = uint8(3);
-	//	//m_sRegionAttackTime = ULONGLONG(UNIXTIME2 + (sRunTime * SECOND));
-	//}
-
-	//uint16 will_x, will_z, will_y;
-	//will_x = uint16((vBot + vDistance).x * 10.0f);
-	//will_y = uint16(vpUnit.y * 10.0f);
-	//will_z = uint16((vBot + vDistance).z * 10.0f);
-	////m_sRegionAttackTime = ULONGLONG(UNIXTIME2 + (2 * SECOND));
 	float fDis = 0.0f, fSearchRange = 30;
 	int iValue = 0;
 

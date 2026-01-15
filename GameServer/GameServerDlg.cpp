@@ -2719,6 +2719,7 @@ void CGameServerDlg::UserCallback(StreamUser u, uint32 multipier)	// Trovo
 
 void CGameServerDlg::TrovoLive()			// Trovo
 {
+#if 0 // Trovo Disabled to fix linker errors
 	CURL* curl;
 	curl = curl_easy_init();
 	CURLcode res;
@@ -2787,6 +2788,7 @@ void CGameServerDlg::TrovoLive()			// Trovo
 		}
 		j.clear();
 	}
+#endif
 }
 
 uint32 CGameServerDlg::Timer_BotSessions(void* lpParam)
